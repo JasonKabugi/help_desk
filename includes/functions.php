@@ -1,11 +1,6 @@
 <?php
 
 require_once __DIR__ . '/../config/db.php';
-function getCategories() {
-    $db = Database::getInstance()->getConnection();
-    $result = $db->query("SELECT * FROM categories ORDER BY category_name");
-    return $result->fetch_all(MYSQLI_ASSOC);
-}
 
 // Get all technicians (users with role_id = 2)
 function getTechnicians() {
@@ -52,12 +47,11 @@ function getTicketCounts($userId, $roleId) {
 // Get ticket details 
 function getTicketDetails($ticketId) {
     $db = Database::getInstance()->getConnection();
-    $stmt = $db->prepare("SELECT t.*, u.fullname as employee_name, cat.category_name, 
+    $stmt = $db->prepare("SELECT t.*, u.fullname as employee_name, 
                           tech.user_id as tech_user_id, tech.technician_id, 
                           tu.fullname as technician_name
                           FROM tickets t
                           LEFT JOIN users u ON t.user_id = u.user_id
-                          LEFT JOIN categories cat ON t.category_id = cat.category_id
                           LEFT JOIN technicians tech ON t.technician_id = tech.technician_id
                           LEFT JOIN users tu ON tech.user_id = tu.user_id
                           WHERE t.ticket_id = ?");

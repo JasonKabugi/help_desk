@@ -22,8 +22,7 @@ include_once __DIR__ . '/../includes/header.php';
 
 <h1 class="mt-4">Reports</h1>
 <ol class="breadcrumb mb-4">
-    <li class="breadcrumb-item"><a href="dashboard.php">Dashboard</a></li>
-    <li class="breadcrumb-item active">Reports</li>
+    
 </ol>
 
 <div class="row">

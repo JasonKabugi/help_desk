@@ -99,8 +99,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                            pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{8,}"
                            title="Must be at least 8 characters and include an uppercase letter, a lowercase letter, and a special character."
                            required>
-                    <div class="form-text">Min 8 characters, with uppercase, lowercase, and a special character (e.g. !@#$%^&*).</div>
-                </div>
+                    
                 <div class="mb-3">
                     <label for="confirm_password" class="form-label">Confirm Password</label>
                     <input type="password" class="form-control" id="confirm_password" name="confirm_password" required>

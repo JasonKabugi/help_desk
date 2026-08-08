@@ -21,9 +21,8 @@ $countResult->execute();
 $total = $countResult->get_result()->fetch_assoc()['total'];
 $totalPages = ceil($total / $perPage);
 
-$stmt = $db->prepare("SELECT t.*, cat.category_name, u.fullname as technician_name 
+$stmt = $db->prepare("SELECT t.*, u.fullname as technician_name 
                       FROM tickets t 
-                      LEFT JOIN categories cat ON t.category_id = cat.category_id 
                       LEFT JOIN technicians tech ON t.technician_id = tech.technician_id 
                       LEFT JOIN users u ON tech.user_id = u.user_id 
                       WHERE t.user_id = ? 
@@ -37,8 +36,8 @@ include_once __DIR__ . '/../includes/header.php';
 
 <h1 class="mt-4">My Tickets</h1>
 <ol class="breadcrumb mb-4">
-    <li class="breadcrumb-item"><a href="dashboard.php">Dashboard</a></li>
-    <li class="breadcrumb-item active">Tickets</li>
+    
+   
 </ol>
 
 <div class="card mb-4">
@@ -50,10 +49,10 @@ include_once __DIR__ . '/../includes/header.php';
                     <tr>
                         <th>#</th>
                         <th>Title</th>
-                        <th>Category</th>
                         <th>Priority</th>
                         <th>Status</th>
                         <th>Technician</th>
+                        <th>Deadline</th>
                         <th>Created</th>
                         <th>Action</th>
                     </tr>
@@ -63,10 +62,10 @@ include_once __DIR__ . '/../includes/header.php';
                         <tr>
                             <td><?php echo $ticket['ticket_id']; ?></td>
                             <td><?php echo htmlspecialchars($ticket['title']); ?></td>
-                            <td><?php echo htmlspecialchars($ticket['category_name']); ?></td>
                             <td><span class="badge <?php echo getPriorityBadge($ticket['priority']); ?>"><?php echo $ticket['priority']; ?></span></td>
                             <td><span class="badge <?php echo getStatusBadge($ticket['status']); ?>"><?php echo $ticket['status']; ?></span></td>
                             <td><?php echo htmlspecialchars($ticket['technician_name'] ?? 'Not Assigned'); ?></td>
+                            <td><?php echo !empty($ticket['deadline']) ? date('d M Y', strtotime($ticket['deadline'])) : 'N/A'; ?></td>
                             <td><?php echo date('d M Y', strtotime($ticket['created_at'])); ?></td>
                             <td><a href="ticket_details.php?id=<?php echo $ticket['ticket_id']; ?>" class="btn btn-sm btn-info">View</a></td>
                         </tr>

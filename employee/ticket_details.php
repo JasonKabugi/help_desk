@@ -49,9 +49,10 @@ include_once __DIR__ . '/../includes/header.php';
                 <h3><?php echo htmlspecialchars($ticket['title']); ?></h3>
                 <p><strong>Description:</strong> <?php echo nl2br(htmlspecialchars($ticket['description'])); ?></p>
                 <p><strong>Location:</strong> <?php echo htmlspecialchars($ticket['location'] ?? 'N/A'); ?></p>
-                <p><strong>Category:</strong> <?php echo htmlspecialchars($ticket['category_name']); ?></p>
                 <p><strong>Priority:</strong> <span class="badge <?php echo getPriorityBadge($ticket['priority']); ?>"><?php echo $ticket['priority']; ?></span></p>
                 <p><strong>Status:</strong> <span class="badge <?php echo getStatusBadge($ticket['status']); ?>"><?php echo $ticket['status']; ?></span></p>
+                <p><strong>Date Issued:</strong> <?php echo !empty($ticket['date_issued']) ? date('d M Y', strtotime($ticket['date_issued'])) : 'N/A'; ?></p>
+                <p><strong>Deadline:</strong> <?php echo !empty($ticket['deadline']) ? date('d M Y', strtotime($ticket['deadline'])) : 'Not set'; ?></p>
                 <p><strong>Created:</strong> <?php echo date('d M Y H:i', strtotime($ticket['created_at'])); ?></p>
                 <p><strong>Technician:</strong> <?php echo htmlspecialchars($ticket['technician_name'] ?? 'Not Assigned'); ?></p>
                 <?php if ($ticket['status'] == 'Resolved' || $ticket['status'] == 'Closed'): ?>
