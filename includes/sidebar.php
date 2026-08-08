@@ -30,9 +30,6 @@ $role_id = $_SESSION['role_id'] ?? 0;
             <a href="<?php echo BASE_URL; ?>admin/profile.php" class="list-group-item list-group-item-action bg-transparent text-white <?php echo ($current_page == 'profile.php') ? 'active' : ''; ?>">
                 <i class="bi bi-person-circle me-2"></i>Profile
             </a>
-            <a href="<?php echo BASE_URL; ?>admin/settings.php" class="list-group-item list-group-item-action bg-transparent text-white <?php echo ($current_page == 'settings.php') ? 'active' : ''; ?>">
-                <i class="bi bi-gear me-2"></i>Settings
-            </a>
         <?php elseif ($role_id == 2): ?>
             <a href="<?php echo BASE_URL; ?>technician/dashboard.php" class="list-group-item list-group-item-action bg-transparent text-white <?php echo ($current_page == 'dashboard.php' && strpos($_SERVER['REQUEST_URI'], 'technician/') !== false) ? 'active' : ''; ?>">
                 <i class="bi bi-speedometer2 me-2"></i>Dashboard

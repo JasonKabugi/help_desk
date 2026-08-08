@@ -34,10 +34,9 @@ $countResult->execute();
 $total = $countResult->get_result()->fetch_assoc()['total'];
 $totalPages = ceil($total / $perPage);
 
-$stmt = $db->prepare("SELECT t.*, u.fullname as employee, cat.category_name 
+$stmt = $db->prepare("SELECT t.*, u.fullname as employee 
                       FROM tickets t 
                       LEFT JOIN users u ON t.user_id = u.user_id 
-                      LEFT JOIN categories cat ON t.category_id = cat.category_id 
                       WHERE t.technician_id = ? 
                       ORDER BY t.created_at DESC LIMIT ? OFFSET ?");
 $stmt->bind_param("iii", $technician_id, $perPage, $offset);
@@ -63,9 +62,9 @@ include_once __DIR__ . '/../includes/header.php';
                         <th>#</th>
                         <th>Title</th>
                         <th>Employee</th>
-                        <th>Category</th>
                         <th>Priority</th>
                         <th>Status</th>
+                        <th>Deadline</th>
                         <th>Created</th>
                         <th>Action</th>
                     </tr>
@@ -76,9 +75,9 @@ include_once __DIR__ . '/../includes/header.php';
                             <td><?php echo $ticket['ticket_id']; ?></td>
                             <td><?php echo htmlspecialchars($ticket['title']); ?></td>
                             <td><?php echo htmlspecialchars($ticket['employee']); ?></td>
-                            <td><?php echo htmlspecialchars($ticket['category_name']); ?></td>
                             <td><span class="badge <?php echo getPriorityBadge($ticket['priority']); ?>"><?php echo $ticket['priority']; ?></span></td>
                             <td><span class="badge <?php echo getStatusBadge($ticket['status']); ?>"><?php echo $ticket['status']; ?></span></td>
+                            <td><?php echo !empty($ticket['deadline']) ? date('d M Y', strtotime($ticket['deadline'])) : 'N/A'; ?></td>
                             <td><?php echo date('d M Y', strtotime($ticket['created_at'])); ?></td>
                             <td><a href="update_ticket.php?id=<?php echo $ticket['ticket_id']; ?>" class="btn btn-sm btn-info">Update</a></td>
                         </tr>
