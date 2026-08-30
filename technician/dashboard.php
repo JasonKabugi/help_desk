@@ -1,6 +1,5 @@
 <?php
-// technician/dashboard.php - Technician dashboard
-
+// technician/dashboard.php -
 require_once __DIR__ . '/../includes/session.php';
 checkLogin();
 checkRole([2]);
@@ -45,7 +44,7 @@ include_once __DIR__ . '/../includes/header.php';
 
 <h1 class="mt-4">Technician Dashboard</h1>
 <ol class="breadcrumb mb-4">
-    <li class="breadcrumb-item active">Overview</li>
+   
 </ol>
 
 <div class="row">
